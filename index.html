@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>声、あげよう。｜はじめての市民運動ガイド</title>
+<meta name="description" content="市民運動ってなんだか怖い？そんなイメージを、やさしく紐解くサイトです。市民運動の理念・自由さ・表現としての姿を、はじめての人にも分かりやすく紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFF8EC;
+    --card:#FFFDF7;
+    --ink:#2B2640;
+    --ink-soft:#6b6480;
+    --yellow:#FFC83D;
+    --coral:#FF6B4A;
+    --sky:#4FA8D8;
+    --green:#6FBF73;
+    --line: rgba(43,38,64,0.14);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --shadow-pop: 6px 6px 0 rgba(43,38,64,0.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New", sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.font-display{
+    font-family:"Zen Maru Gothic", sans-serif;
+    line-height:1.45;
+    margin:0;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+  :focus-visible{
+    outline:3px solid var(--sky);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,236,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:2px solid var(--line);
+  }
+  .site-header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+    gap:16px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:"Zen Maru Gothic", sans-serif;
+    font-weight:900;
+    font-size:1.05rem;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .logo .dot{
+    width:14px;height:14px;border-radius:50%;background:var(--coral);
+    box-shadow: 5px 5px 0 var(--yellow);
+  }
+  .main-nav{display:flex; gap:6px; flex-wrap:wrap;}
+  .main-nav a{
+    font-size:0.85rem;
+    font-weight:700;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:999px;
+    color:var(--ink);
+    transition:background .15s ease, color .15s ease;
+  }
+  .main-nav a:hover{background:var(--ink); color:var(--paper);}
+  .main-nav a[aria-current="page"]{background:var(--coral); color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:72px 0 56px;
+  }
+  .hero-blob{
+    position:absolute; border-radius:50%; filter: blur(2px); opacity:.55; z-index:0;
+  }
+  .hero .wrap{position:relative; z-index:1;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff; border:2px solid var(--ink);
+    border-radius:999px; padding:6px 16px;
+    font-weight:700; font-size:0.8rem;
+    box-shadow: var(--shadow-pop);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-weight:900;
+    max-width:14ch;
+  }
+  .hero h1 .hi{
+    background:linear-gradient(transparent 62%, var(--yellow) 62%);
+    padding:0 4px;
+  }
+  .hero p.lead{
+    margin-top:22px;
+    max-width:46ch;
+    font-size:1.05rem;
+    color:var(--ink);
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700; font-size:0.95rem;
+    padding:13px 24px;
+    border-radius:999px;
+    text-decoration:none;
+    border:2.5px solid var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease;
+    box-shadow: var(--shadow-pop);
+  }
+  .btn:hover{transform: translate(-2px,-2px); box-shadow: 8px 8px 0 rgba(43,38,64,0.16);}
+  .btn:active{transform: translate(0,0); box-shadow: 2px 2px 0 rgba(43,38,64,0.16);}
+  .btn-primary{background:var(--coral); color:#fff;}
+  .btn-ghost{background:#fff; color:var(--ink);}
+
+  .hero-cards{
+    margin-top:54px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:18px;
+  }
+  .hero-card{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-radius:var(--radius-md);
+    padding:18px;
+    transform: rotate(var(--r,0deg));
+    box-shadow: var(--shadow-pop);
+  }
+  .hero-card:nth-child(1){--r:-2.5deg;}
+  .hero-card:nth-child(2){--r:1.5deg; margin-top:14px;}
+  .hero-card:nth-child(3){--r:-1deg;}
+  .hero-card .icon{width:34px;height:34px;margin-bottom:10px;}
+  .hero-card p{margin:0; font-size:0.85rem; font-weight:700;}
+
+  /* ---------- table of contents ---------- */
+  .toc{
+    position:sticky; top:64px; z-index:40;
+    padding:14px 0;
+    background:var(--paper);
+  }
+  .toc-scroll{
+    display:flex; gap:8px; overflow-x:auto; padding:6px 2px;
+    scrollbar-width:none;
+  }
+  .toc-scroll::-webkit-scrollbar{display:none;}
+  .toc-chip{
+    flex:0 0 auto;
+    font-size:0.78rem; font-weight:700;
+    padding:8px 16px;
+    border-radius:999px;
+    border:2px solid var(--ink);
+    background:#fff;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .toc-chip:hover{background:var(--yellow);}
+
+  /* ---------- generic section ---------- */
+  section{padding:60px 0;}
+  .section-head{max-width:60ch; margin-bottom:36px;}
+  .tag{
+    display:inline-block;
+    font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700; font-size:0.78rem;
+    padding:5px 14px; border-radius:999px;
+    margin-bottom:14px;
+  }
+  .section-head h2{font-size: clamp(1.5rem,3.4vw,2.1rem); font-weight:900;}
+  .section-head p{color:var(--ink-soft); margin-top:12px; font-size:0.98rem;}
+
+  /* divider: 表現の道 signature element, used between every chapter */
+  .path-divider{
+    display:flex; align-items:center; justify-content:center;
+    margin:36px 0;
+    color:var(--ink-soft);
+  }
+  .path-divider svg{width:100%; max-width:640px; height:30px;}
+
+  /* ---------- sequential article blocks (mirrors the original text order) ---------- */
+  .principle-list{display:flex; flex-direction:column;}
+  .principle-block{
+    background:var(--card);
+    border:2.5px solid var(--ink);
+    border-left-width:8px;
+    border-radius:var(--radius-lg);
+    padding:30px 32px;
+    box-shadow: var(--shadow-pop);
+  }
+  .principle-block .head-row{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:16px;
+  }
+  .principle-block .badge{
+    flex:0 0 auto;
+    width:48px; height:48px; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .principle-block .badge svg{width:26px; height:26px;}
+  .principle-block h3{font-size:1.18rem; font-weight:900;}
+  .principle-block p{font-size:0.96rem; color:var(--ink); margin:0 0 14px 0;}
+  .principle-block p:last-child{margin-bottom:0;}
+
+  .bg-yellow{background:var(--yellow);}
+  .bg-coral{background:var(--coral);}
+  .bg-sky{background:var(--sky);}
+  .bg-green{background:var(--green);}
+  .ink-icon{color:var(--ink);}
+  .white-icon{color:#fff;}
+
+  /* ---------- street section ---------- */
+  .street{
+    background:var(--sky);
+    border-radius:36px;
+    padding:50px 36px;
+    color:var(--ink);
+    position:relative;
+  }
+  .street .section-head{margin-bottom:8px;}
+  .street .section-head p{color:#1c3a4d;}
+  .street .tag{background:#fff;}
+  .street p{font-size:0.97rem; margin:0 0 16px 0; max-width:68ch;}
+  .street p:last-child{margin-bottom:0;}
+  .expression-row{
+    display:flex; flex-wrap:wrap; gap:14px; margin-top:24px;
+  }
+  .expression-chip{
+    display:flex; align-items:center; gap:8px;
+    background:#fff; border:2px solid var(--ink);
+    border-radius:999px; padding:9px 16px 9px 10px;
+    font-weight:700; font-size:0.83rem;
+  }
+  .expression-chip .dot-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .expression-chip .dot-icon svg{width:14px;height:14px;}
+
+  /* ---------- closing ---------- */
+  .closing{
+    background:var(--coral);
+    color:#fff;
+    border-radius:36px;
+    padding:54px 36px;
+    text-align:left;
+  }
+  .closing .tag{background:#fff; color:var(--coral);}
+  .closing h2{font-size:clamp(1.6rem,4vw,2.1rem); font-weight:900; margin-bottom:18px;}
+  .closing p{max-width:68ch; margin:0 0 16px 0; color:#FFEFE9; font-size:0.97rem;}
+  .closing p:last-child{margin-bottom:0;}
+  .closing .btn-ghost{margin-top:24px; color:var(--ink);}
+
+  /* ---------- articles (extensible) ---------- */
+  .articles-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:20px;
+  }
+  .article-card{
+    background:var(--card); border:2.5px solid var(--ink);
+    border-radius:var(--radius-lg); padding:22px;
+    display:flex; flex-direction:column; gap:10px;
+    box-shadow: var(--shadow-pop);
+  }
+  .article-card .a-tag{
+    align-self:flex-start; font-size:0.72rem; font-weight:700;
+    background:var(--yellow); padding:4px 12px; border-radius:999px;
+  }
+  .article-card h3{font-size:1.05rem; font-weight:900;}
+  .article-card p{font-size:0.85rem; color:var(--ink-soft); margin:0; flex-grow:1;}
+  .article-card .read-link{font-weight:700; font-size:0.85rem; text-decoration:none; color:var(--coral);}
+  .article-card.coming-soon{
+    border-style:dashed; opacity:0.65; box-shadow:none;
+  }
+  .article-card.coming-soon .a-tag{background:transparent; border:2px dashed var(--ink); color:var(--ink-soft);}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:2px solid var(--line);
+    padding:40px 0 60px;
+    margin-top:30px;
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:18px;
+  }
+  footer p{font-size:0.82rem; color:var(--ink-soft); margin:0;}
+  footer .foot-nav{display:flex; gap:18px; flex-wrap:wrap;}
+  footer .foot-nav a{font-size:0.82rem; font-weight:700; text-decoration:none;}
+  footer .foot-nav a:hover{text-decoration:underline;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal.is-visible{opacity:1; transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .hero-cards{grid-template-columns:1fr; }
+    .hero-card{margin-top:0 !important; transform:none;}
+    .articles-grid{grid-template-columns:1fr;}
+    .main-nav{display:none;}
+    .toc{top:60px;}
+    .street, .closing{padding:34px 20px;}
+    .principle-block{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#hero">
+      <span class="dot" aria-hidden="true"></span>
+      声、あげよう。
+    </a>
+    <nav class="main-nav" aria-label="メインナビゲーション">
+      <a href="#about" aria-current="page">市民運動とは</a>
+      <a href="#street">路上は自由</a>
+      <a href="#articles">記事一覧</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="hero-blob" style="width:260px;height:260px;background:var(--yellow);top:-60px;right:-60px;"></div>
+    <div class="hero-blob" style="width:180px;height:180px;background:var(--sky);bottom:10px;left:-70px;"></div>
+    <div class="wrap">
+      <span class="eyebrow">はじめての市民運動ガイド 🌱</span>
+      <h1>声をあげることは、<br><span class="hi">誰にでもできる。</span></h1>
+      <p class="lead">「デモ」や「市民運動」と聞くと、なんだか怖い、近寄りにくいと感じることもあるかもしれません。けれど実際は、ごく普通の人たちが、自分の言葉で社会に向き合う、自由でひらかれた営みです。このサイトでは、市民運動の理念と自由さを、やさしく紐解いていきます。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#about">市民運動を知る ↓</a>
+        <a class="btn btn-ghost" href="#street">路上の自由を見る</a>
+      </div>
+
+      <div class="hero-cards">
+        <div class="hero-card reveal">
+          <svg class="icon ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8c4-3 8 1 12-2v9c-4 3-8-1-12 2z"/><path d="M4 8v13"/></svg>
+          <p>権力やお金じゃなく、<br>表現が武器になる</p>
+        </div>
+        <div class="hero-card reveal">
+          <svg class="icon ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4-5"/></svg>
+          <p>めざすのは、<br>誰かの得じゃなく公益</p>
+        </div>
+        <div class="hero-card reveal">
+          <svg class="icon ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5-4 8-8 11z"/></svg>
+          <p>原則は、<br>徹底した非暴力</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOC ===================== -->
+  <nav class="toc" aria-label="このページの目次">
+    <div class="wrap">
+      <div class="toc-scroll">
+        <a class="toc-chip" href="#about">市民運動とは何か</a>
+        <a class="toc-chip" href="#justice">公正と公益</a>
+        <a class="toc-chip" href="#cost">コスト</a>
+        <a class="toc-chip" href="#nonviolence">非暴力</a>
+        <a class="toc-chip" href="#expression">表現</a>
+        <a class="toc-chip" href="#anger">怒り</a>
+        <a class="toc-chip" href="#street">路上</a>
+        <a class="toc-chip" href="#closing">結び</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== ABOUT: 市民運動とは何か ===================== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag bg-yellow">市民運動とは何か</span>
+      </div>
+
+      <div class="principle-list">
+
+        <article class="principle-block reveal" id="justice" style="border-left-color:var(--yellow);">
+          <div class="head-row">
+            <div class="badge bg-yellow">
+              <svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l-3 6a3 3 0 0 0 6 0l-3-6zm14 0l-3 6a3 3 0 0 0 6 0l-3-6zM5 8h6m2 0h6"/></svg>
+            </div>
+            <h3>市民運動の訴えは、公正と公益のためのものである</h3>
+          </div>
+          <p>市民運動は、特定の個人や組織の利益を追求するための活動ではありません。社会の中で見過ごされている問題や不公正に対し、より良い社会を実現することを目的として行われます。</p>
+          <p>その理念は、一部の人だけが得をすることではなく、市民社会全体の公益にあります。環境問題、人権問題、行政の不正、報道の問題など、幅広いテーマが扱われますが、その根底には「誰もがより公正に扱われる社会を目指す」という考えがあります。</p>
+          <p>一方で、「外国人を排斥する」「特定の民族や国籍の人々を社会から排除する」といった活動は、市民運動とは異なります。それらは差別運動であり、市民運動が守ろうとする平等や人権の理念に反するものです。むしろ市民運動にとっては抗議や批判の対象となります。</p>
+        </article>
+
+        <div class="path-divider" aria-hidden="true">
+          <svg viewBox="0 0 640 30" fill="none"><path d="M2 15c30-12 60 12 90 0s60-12 90 0 60 12 90 0 60-12 90 0 60 12 90 0 60-12 88 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 14"/></svg>
+        </div>
+
+        <article class="principle-block reveal" id="cost" style="border-left-color:var(--sky);">
+          <div class="head-row">
+            <div class="badge bg-sky">
+              <svg class="white-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3>市民運動は、個人がそれぞれコストを払って行うものである</h3>
+          </div>
+          <p>市民運動に参加する人々は、多くの場合、自らの時間や労力、交通費などを負担して活動しています。</p>
+          <p>そこには会社のような給与もなく、利益配分もありません。多くの参加者は特定の組織に所属しているわけでもなく、一人ひとりが自分の意思で行動しています。</p>
+          <p>そのため、運動が大きくなったとしても、参加者個人に直接的な利益がもたらされることはほとんどありません。それでも活動を続けるのは、「自分だけのためではなく、社会全体のために必要だ」と考えるからです。</p>
+          <p>市民運動は、利益によって動くものではなく、理念によって動くものです。</p>
+        </article>
+
+        <div class="path-divider" aria-hidden="true">
+          <svg viewBox="0 0 640 30" fill="none"><path d="M2 15c30-12 60 12 90 0s60-12 90 0 60 12 90 0 60-12 90 0 60 12 90 0 60-12 88 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 14"/></svg>
+        </div>
+
+        <article class="principle-block reveal" id="nonviolence" style="border-left-color:var(--green);">
+          <div class="head-row">
+            <div class="badge bg-green">
+              <svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5-4 8-8 11z"/></svg>
+            </div>
+            <h3>市民運動は、徹底して非暴力である</h3>
+          </div>
+          <p>市民運動の基本原則は非暴力です。</p>
+          <p>歴史的にも、多くの社会変革は非暴力の運動によって実現されてきました。暴力は相手を傷つけ、恐怖によって従わせることを目的とします。しかし市民運動は、人々の理解や共感を広げることによって社会を変えようとします。</p>
+          <p>そのため、たとえ強い言葉で抗議を行うことがあっても、暴力や破壊行為によって目的を達成しようとはしません。</p>
+          <p>非暴力は単なる手段ではなく、「人権を守る」という市民運動そのものの価値観でもあります。</p>
+        </article>
+
+        <div class="path-divider" aria-hidden="true">
+          <svg viewBox="0 0 640 30" fill="none"><path d="M2 15c30-12 60 12 90 0s60-12 90 0 60 12 90 0 60-12 90 0 60 12 90 0 60-12 88 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 14"/></svg>
+        </div>
+
+        <article class="principle-block reveal" id="expression" style="border-left-color:var(--coral);">
+          <div class="head-row">
+            <div class="badge bg-coral">
+              <svg class="white-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8c4-3 8 1 12-2v9c-4 3-8-1-12 2z"/><path d="M4 8v13"/></svg>
+            </div>
+            <h3>市民運動の武器は表現である</h3>
+          </div>
+          <p>市民運動には権力も資金力もありません。</p>
+          <p>企業には資本があり、行政には権限があります。しかし市民一人ひとりには、そのような大きな力はありません。</p>
+          <p>だからこそ、市民運動の武器は表現です。</p>
+          <p>プラカード、スピーチ、チラシ、SNS、動画、写真、音楽、アートなど、さまざまな表現を通じて社会に問題を提起します。</p>
+          <p>「ここに問題がある」と伝え、「このままでよいのか」と問いかけること。それが市民運動の最も重要な役割です。</p>
+        </article>
+
+        <div class="path-divider" aria-hidden="true">
+          <svg viewBox="0 0 640 30" fill="none"><path d="M2 15c30-12 60 12 90 0s60-12 90 0 60 12 90 0 60-12 90 0 60 12 90 0 60-12 88 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 14"/></svg>
+        </div>
+
+        <article class="principle-block reveal" id="anger" style="border-left-color:var(--yellow);">
+          <div class="head-row">
+            <div class="badge bg-yellow">
+              <svg class="ink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <h3>怒りの表現が世界を動かす</h3>
+          </div>
+          <p>市民運動における怒りの表現は、単なる感情の発散ではありません。それは、権力や資金、影響力に大きな差がある状況の中で、市民が社会に問題を知らせるための重要な手段です。</p>
+          <p>企業や行政、大手メディアなどは、多くの人に情報を届ける力や意思決定に影響を与える力を持っています。一方、市民一人ひとりの声は小さく、そのままでは容易に無視されてしまいます。このような権力勾配のある状況において、市民運動は問題の深刻さや切実さを伝えるために、時として強い言葉や怒りの表現を用います。</p>
+          <p>もし、丁寧な要望書や穏やかな意見表明だけで問題が解決するのであれば、多くの市民運動はそもそも必要ありません。何度も訴えが無視され、問題が放置され続けた結果として、人々は街頭に立ち、声を上げるのです。</p>
+          <p>歴史的に見ても、多くの社会変革は「これ以上は受け入れられない」という人々の怒りから始まりました。不正や差別、権利侵害に対する怒りは、社会に問題の存在を知らせ、人々の関心を集め、変化を促す力となります。</p>
+          <p>もちろん、その怒りは暴力ではなく言葉や表現として示されなければなりません。しかし、理不尽に対する怒りそのものは、市民運動にとって正当で重要な原動力です。社会を変える第一歩は、「おかしい」と声を上げることから始まるのです。</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 路上は自由である ===================== -->
+  <section id="street">
+    <div class="wrap">
+      <div class="street reveal">
+        <span class="tag">路上は自由である</span>
+
+        <p>路上は、人々が自由に意見を表明し、社会について語り合うことのできる公共の空間です。民主主義社会において、路上は単なる通行のためだけの場所ではなく、市民が社会参加を行うための大切な舞台でもあります。</p>
+        <p>実際に市民活動の現場へ足を運んでみると、その表現の多様さに驚くかもしれません。静かにプラカードを掲げる人もいれば、マイクでスピーチをする人もいます。歌や演奏、アート、パフォーマンス、展示、チラシ配布など、表現方法は実にさまざまです。同じ問題意識を持っていても、その伝え方は人それぞれです。</p>
+
+        <div class="expression-row" aria-label="さまざまな表現の方法">
+          <span class="expression-chip"><span class="dot-icon bg-coral white-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8c4-3 8 1 12-2v9c-4 3-8-1-12 2z"/></svg></span>プラカード</span>
+          <span class="expression-chip"><span class="dot-icon bg-yellow ink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v2M8 23h8M9 1a3 3 0 0 1 6 0v8a3 3 0 0 1-6 0z"/><path d="M5 11a7 7 0 0 0 14 0"/></svg></span>スピーチ</span>
+          <span class="expression-chip"><span class="dot-icon bg-green ink-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span>チラシ配布</span>
+          <span class="expression-chip"><span class="dot-icon bg-sky white-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg></span>アート・パフォーマンス</span>
+        </div>
+
+        <p style="margin-top:24px;">そして興味深いことに、市民活動の経験を積んだ人ほど、他人の表現方法に過度に口を出さない傾向があります。なぜなら、自分にとって効果的な表現が、他の人にとっても最適であるとは限らないことを知っているからです。大切なのは、互いの表現の自由を尊重しながら、それぞれが自分らしい方法で社会に参加することです。</p>
+        <p>もちろん、法律やルールを守り、他人の安全や権利に配慮することは必要です。しかし、その範囲の中では、市民には自由に意見を表明する権利があります。</p>
+        <p>市民運動に参加するということは、決められた型にはまることではありません。路上という自由な空間の中で、自分自身の言葉や表現を見つけていくことでもあります。そして、多様な表現が共存できることこそが、自由で健全な市民社会の姿なのです。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 結び ===================== -->
+  <section id="closing">
+    <div class="wrap">
+      <div class="closing reveal">
+        <span class="tag">結び</span>
+        <h2>市民運動とは、その可能性を信じる人々の営みです</h2>
+        <p>市民運動とは、特別な資格や肩書きを持った人だけのものではありません。社会の中で感じた違和感や不公正に対して、「これはおかしいのではないか」と声を上げる、ごく普通の市民の行動です。</p>
+        <p>そこにあるのは、誰かを利するためではなく、より公正で公益にかなった社会を実現したいという願いです。そのために参加者は自ら時間や労力を費やし、暴力ではなく言葉や表現によって社会に働きかけます。</p>
+        <p>市民運動の現場には、さまざまな人がいて、さまざまな表現があります。静かな訴えもあれば、強い怒りの表現もあります。しかし、それらは権力や影響力に大きな差がある中で、小さな声を社会に届けるための試行錯誤でもあります。だからこそ、市民運動は多様性を尊重し、互いの表現の自由を大切にします。</p>
+        <p>もしあなたが市民活動の場を訪れる機会があれば、まずはその多様さに触れてみてください。そして、自分なりの考え方や表現の仕方を見つけてください。参加の形は人それぞれです。声を上げること、話を聞くこと、情報を広めること、そのどれもが市民社会を支える大切な行動です。</p>
+        <p>社会を変える力は、特別な誰かの手の中だけにあるのではありません。一人ひとりの市民が考え、語り、行動することによって、社会は少しずつ動いていきます。市民運動とは、その可能性を信じる人々の営みなのです。</p>
+        <a class="btn btn-ghost" href="#articles">ほかの記事も見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ARTICLES (extensible) ===================== -->
+  <section id="articles">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="tag bg-sky white-icon">記事一覧</span>
+        <h2>もっと知りたい人へ</h2>
+        <p>このサイトには、これからも市民運動についての記事を追加していく予定です。</p>
+      </div>
+
+      <div class="articles-grid">
+        <article class="article-card reveal">
+          <span class="a-tag">理念ガイド</span>
+          <h3>市民運動とは何か</h3>
+          <p>公正・コスト・非暴力・表現・怒り・路上の自由――市民運動を支える考え方を紹介する、このページの本編です。</p>
+          <a class="read-link" href="#about">本編を読む →</a>
+        </article>
+
+        <article class="article-card coming-soon reveal" aria-label="近日公開予定の記事">
+          <span class="a-tag">近日公開</span>
+          <h3>準備中の記事です</h3>
+          <p>市民運動の具体的な参加方法や、現場でのマナーについて紹介する記事を準備しています。</p>
+        </article>
+
+        <article class="article-card coming-soon reveal" aria-label="近日公開予定の記事">
+          <span class="a-tag">近日公開</span>
+          <h3>準備中の記事です</h3>
+          <p>表現の多様さや、過去の市民運動の事例についての記事を準備しています。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 声、あげよう。｜このサイトは、市民運動の理念をやさしく伝えることを目的としています。</p>
+    <nav class="foot-nav" aria-label="フッターナビゲーション">
+      <a href="#hero">トップへ戻る</a>
+      <a href="#about">市民運動とは</a>
+      <a href="#articles">記事一覧</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
